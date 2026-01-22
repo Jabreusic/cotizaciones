@@ -1,0 +1,273 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                        🎉 BIENVENIDO A COTIZAPP 🎉                           ║
+║                                                                               ║
+║                    Sistema de Cotizaciones y Facturas v1.0.0                 ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+📌 INSTRUCCIONES RÁPIDAS DE INICIO
+═════════════════════════════════════════════════════════════════════════════════
+
+OPCIÓN 1️⃣ - INSTALACIÓN AUTOMÁTICA (Recomendado)
+─────────────────────────────────────────────────────
+
+🐧 Linux / Mac:
+   chmod +x init.sh
+   ./init.sh
+
+🪟 Windows:
+   init.bat
+
+⏱️ Tiempo: 2-3 minutos
+
+
+OPCIÓN 2️⃣ - INSTALACIÓN MANUAL
+─────────────────────────────────────────────────────
+
+En TERMINAL 1:
+   cd backend
+   npm install
+   npm run dev
+
+En TERMINAL 2:
+   cd frontend
+   npm install
+   npm run dev
+
+En TERMINAL 3 (Opcional - Móvil):
+   cd mobile
+   npm install
+   npm start
+
+
+🌐 ACCESO A LA APLICACIÓN
+═════════════════════════════════════════════════════════════════════════════════
+
+Cuando todo esté instalado y ejecutándose:
+
+   🖥️  Web:    http://localhost:3000
+   ⚙️  API:    http://localhost:5000
+
+
+☁️ DEPLOYMENT A PRODUCCIÓN (VERCEL)
+═════════════════════════════════════════════════════════════════════════════════
+
+📦 DESCARGAS LISTAS:
+
+1. cotizaciones-vercel.zip (Completo - Recomendado)
+   └─ Frontend + Backend + Documentación
+   └─ Tamaño: ~10 MB
+   → Descarga y sube a Vercel en 5 minutos
+
+2. cotizaciones-frontend-only.zip (Solo Frontend)
+   └─ Frontend React + Vite
+   └─ Tamaño: ~2 MB
+   → Para quien ya tiene backend en otra plataforma
+
+📖 LEE PRIMERO:
+   DESCARGA-VERCEL.txt  ← Instrucciones paso a paso
+
+🚀 PASOS RÁPIDOS (5 min):
+   1. Descarga cotizaciones-vercel.zip
+   2. Ve a vercel.com
+   3. Click "Upload" y selecciona el ZIP
+   4. Configura variables de entorno
+   5. ¡Deploy!
+
+📚 GUÍAS DETALLADAS:
+   QUICK_DEPLOY.md      ← Pasos rápidos (5-10 min)
+   DEPLOYMENT.md        ← Guía completa con troubleshooting
+   README-VERCEL.md     ← Específico para Vercel
+
+HOSTING RECOMENDADO:
+   • Frontend:  Vercel (GRATIS)
+   • Backend:   Railway.app o Render.com (desde $5)
+   • BD:        Supabase (GRATIS hasta 50MB)
+
+SETUP INICIAL:
+   ./setup-deployment.sh
+
+
+📚 DOCUMENTACIÓN
+═════════════════════════════════════════════════════════════════════════════════
+
+Lee los archivos en este orden:
+
+1. 📄 BIENVENIDA.md          ← Visión general (¡LEER PRIMERO!)
+2. 📄 QUICKSTART.md          ← Inicio rápido (5 minutos)
+3. 📄 EXAMPLES.md            ← Cómo usar (10 minutos)
+4. 📄 README.md              ← Descripción completa
+5. 📄 API.yaml               ← Documentación técnica
+
+👉 Archivos especializados:
+   • SETUP.md        → Configuración avanzada
+   • DEVELOPMENT.md  → Para desarrolladores
+   • INDEX.md        → Índice de documentación
+
+
+✨ CARACTERÍSTICAS PRINCIPALES
+═════════════════════════════════════════════════════════════════════════════════
+
+✅ Gestión de Clientes         • Nombre, celular, correo
+✅ Gestión de Vehículos        • Marca, modelo, año, VIN, placa
+✅ Crear Cotizaciones          • Múltiples items por cotización
+✅ Cálculos Automáticos        • Subtotal, ITEBIS, Total
+✅ PDFs Profesionales          • Con logo y datos de empresa
+✅ Configuración de Empresa    • Logo personalizado
+✅ Estados de Cotización       • Pendiente, Aprobada
+✅ Dashboard Interactivo       • Estadísticas en tiempo real
+✅ Aplicación Web Responsiva   • Desktop, tablet, móvil
+✅ Aplicación Móvil Nativa     • React Native + Expo
+
+
+🚀 TUS PRIMEROS PASOS
+═════════════════════════════════════════════════════════════════════════════════
+
+1. Instala usando una de las opciones arriba
+
+2. Accede a http://localhost:3000
+
+3. Configura empresa (opcional):
+   • Ve a "Configuración"
+   • Agrega tu nombre de empresa
+   • Sube tu logo
+
+4. Crea tu primer cliente:
+   • Ve a "Clientes"
+   • Clic en "Nuevo Cliente"
+   • Completa los datos
+
+5. Crea un vehículo:
+   • Selecciona el cliente
+   • Agrega marca, modelo, año, etc.
+
+6. Crea tu primera cotización:
+   • Ve a "Cotizaciones"
+   • Clic en "Nueva Cotización"
+   • Selecciona cliente y vehículo
+   • Agrega items (servicios)
+
+7. Descarga el PDF:
+   • Haz clic en el botón de descarga
+   • ¡Tu cotización está lista para imprimir!
+
+
+🏗️ ESTRUCTURA DEL PROYECTO
+═════════════════════════════════════════════════════════════════════════════════
+
+📂 backend/          → API Node.js + Express + SQLite
+   ├── controllers/  → Lógica de negocio
+   ├── routes/      → Endpoints
+   ├── database/    → Base de datos
+   └── utils/       → PDFs y utilidades
+
+📂 frontend/         → React + Vite + Tailwind
+   ├── src/pages/   → Páginas principales
+   ├── components/  → Componentes
+   └── services/    → Cliente API
+
+📂 mobile/           → React Native + Expo
+   ├── screens/     → Pantallas
+   └── services/    → Cliente API
+
+
+💾 BASE DE DATOS
+═════════════════════════════════════════════════════════════════════════════════
+
+SQLite (sin servidor externo necesario)
+
+Tablas:
+   • empresa              → Datos de tu empresa + logo
+   • clientes             → Información de clientes
+   • vehiculos            → Datos de vehículos
+   • cotizaciones         → Cotizaciones creadas
+   • items_cotizacion     → Items dentro de cotizaciones
+   • configuracion        → Ajustes (ITEBIS, garantía)
+
+
+🔧 TECNOLOGÍAS
+═════════════════════════════════════════════════════════════════════════════════
+
+Backend:    Node.js, Express, SQLite3, PDFKit
+Frontend:   React 18, Vite, Tailwind CSS, Axios
+Móvil:      React Native, Expo, React Navigation
+
+
+❓ ¿PROBLEMAS?
+═════════════════════════════════════════════════════════════════════════════════
+
+Error: "Puerto 5000 en uso"
+   $ lsof -i :5000
+   $ kill -9 <PID>
+
+Error: "Base de datos corrupta"
+   $ rm backend/database/cotizaciones.db
+
+Error: No conecta a API
+   ✓ Verifica que backend esté en http://localhost:5000
+   ✓ Verifica que frontend esté en http://localhost:3000
+
+Más ayuda: Ve a SETUP.md - Troubleshooting
+
+
+📞 SOPORTE Y AYUDA
+═════════════════════════════════════════════════════════════════════════════════
+
+¿Cómo instalo?      → QUICKSTART.md
+¿Cómo uso?          → EXAMPLES.md
+¿Cómo configuro?    → SETUP.md
+¿Cómo desarrollo?   → DEVELOPMENT.md
+¿Cuáles endpoints?  → API.yaml
+¿Qué archivos?      → INDEX.md
+
+
+✅ CHECKLIST DE INICIO
+═════════════════════════════════════════════════════════════════════════════════
+
+□ Descargué/cloneé el proyecto
+□ Ejecuté init.sh o init.bat
+□ Backend está en http://localhost:5000
+□ Frontend está en http://localhost:3000
+□ Accedí a la web
+□ Creé un cliente
+□ Creé una cotización
+□ Descargué un PDF
+
+¡Si completaste todo → FELICIDADES! 🎉
+
+
+📊 ESTADÍSTICAS DEL PROYECTO
+═════════════════════════════════════════════════════════════════════════════════
+
+✅ 47 Archivos creados
+✅ 3,500+ Líneas de código
+✅ 2,000+ Líneas de documentación
+✅ 20+ Endpoints API
+✅ 6 Tablas de base de datos
+✅ 4 Controladores backend
+✅ 4 Páginas frontend
+✅ 2 Apps móviles
+✅ 9 Documentos
+
+
+🎯 PRÓXIMO PASO
+═════════════════════════════════════════════════════════════════════════════════
+
+👉 Lee: BIENVENIDA.md
+
+O inicia directamente:
+
+   Linux/Mac:  chmod +x init.sh && ./init.sh
+   Windows:    init.bat
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+Versión: 1.0.0
+Estado: Listo para Usar ✅
+Fecha: Enero 2026
+
+¡Que disfrutes usando CotizApp! 🚀
+
+═════════════════════════════════════════════════════════════════════════════════

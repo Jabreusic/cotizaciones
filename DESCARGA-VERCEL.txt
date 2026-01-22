@@ -1,0 +1,167 @@
+📦 DESCARGAS LISTAS PARA VERCEL
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ DOS OPCIONES DE ZIP DISPONIBLES:
+
+1️⃣ cotizaciones-vercel.zip (Completo - Recomendado)
+   ├─ Frontend (Vercel)
+   ├─ Backend (Railway/Render)
+   ├─ Mobile (React Native)
+   ├─ Documentación completa
+   └─ Tamaño: ~5-10 MB
+
+   👉 USA ESTE si quieres:
+      • Frontend + Backend completo
+      • Documentación incluida
+      • Todo en un solo lugar
+
+2️⃣ cotizaciones-frontend-only.zip (Solo Frontend)
+   ├─ Frontend React + Vite
+   ├─ Configuración Vercel
+   ├─ Tailwind CSS
+   └─ Tamaño: ~1-2 MB
+
+   👉 USA ESTE si:
+      • Ya tienes backend en otra plataforma
+      • Solo quieres desplegar frontend
+      • Prefieres algo más pequeño
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 INSTRUCCIONES PARA DESCARGAR Y SUBIR A VERCEL
+
+OPCIÓN A: Descargar ZIP + Subir manualmente
+─────────────────────────────────────────────
+
+1. Descarga el ZIP que prefieras:
+   • cotizaciones-vercel.zip (completo)
+   • cotizaciones-frontend-only.zip (solo frontend)
+
+2. Ve a https://vercel.com
+
+3. Click "Add New Project"
+
+4. Click "Upload" (arriba del botón "Select a Git Repository")
+
+5. Selecciona el ZIP descargado
+
+6. Espera a que se suba (1-2 min)
+
+7. Configura:
+   Framework: Vite
+   Root Directory: frontend (si usaste completo) o . (si usaste frontend-only)
+   Build: npm run build
+   Output: dist
+
+8. Agrega variables de entorno:
+   VITE_API_URL=https://tu-backend.com/api
+
+9. Click "Deploy"
+
+OPCIÓN B: Subir a GitHub + Vercel auto-deploy
+──────────────────────────────────────────────
+
+1. Descomprime el ZIP
+
+2. Abre terminal en la carpeta
+
+3. Configura Git:
+   git config user.name "Tu Nombre"
+   git config user.email "tu@email.com"
+   git remote add origin https://github.com/TU_USUARIO/tu-repo.git
+   git branch -M main
+   git add .
+   git commit -m "Inicial"
+   git push -u origin main
+
+4. En Vercel:
+   Click "Add New Project"
+   Selecciona tu repositorio de GitHub
+   Configura como en OPCIÓN A
+   Click "Deploy"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚙️ CONFIGURACIÓN EN VERCEL
+
+1. Variables de Entorno (Environment Variables):
+
+   Para Frontend:
+   ✅ VITE_API_URL = https://tu-api-backend.com/api
+
+   Para Backend:
+   ✅ SUPABASE_URL = https://xxxxx.supabase.co
+   ✅ SUPABASE_KEY = eyJ0eXAiOiJKV1QiLCJhbGc...
+   ✅ NODE_ENV = production
+
+2. Build Settings:
+
+   Framework Preset: Vite
+   Build Command: npm run build
+   Output Directory: dist
+   Install Command: npm install
+
+3. Domains:
+   Tu sitio se desplegará en: nombre-proyecto.vercel.app
+   (Puedes agregar dominio personalizado después)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 CHECKLIST ANTES DE DESPLEGAR
+
+Frontend:
+☑ ZIP descargado y descomprimido
+☑ Verificó que existe package.json
+☑ Verificó que existe vite.config.js
+☑ Verificó que existe src/App.jsx
+☑ Agregó VITE_API_URL en Vercel (si tienes backend)
+
+Backend (si lo desployas):
+☑ Supabase configurado
+☑ Credenciales (SUPABASE_URL, SUPABASE_KEY) obtenidas
+☑ Base de datos inicializada
+☑ Deploy en Railway/Render completado
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❓ PREGUNTAS FRECUENTES
+
+P: ¿Puedo desplegar el backend en Vercel también?
+R: Sí, pero tienes 2 opciones:
+   1. Usar Vercel Serverless Functions (más complejo)
+   2. Usar Railway.app o Render.com (más fácil, recomendado)
+
+P: ¿Necesito Supabase?
+R: Para producción: SÍ (bases de datos en la nube)
+   Para desarrollo: NO (usa SQLite local)
+
+P: ¿Cuánto cuesta?
+R: Todo es GRATIS en los planes básicos:
+   ✅ Vercel: gratis (frontend)
+   ✅ Railway: $5/mes o gratis en prueba
+   ✅ Supabase: gratis hasta 50MB
+
+P: ¿Cómo actualizar el código después?
+R: Si usaste GitHub:
+   git add .
+   git commit -m "actualización"
+   git push
+
+   Vercel se redeploya automáticamente
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTACIÓN INCLUIDA EN ZIP
+
+QUICK_DEPLOY.md   → Pasos rápidos (5 min)
+DEPLOYMENT.md     → Guía completa
+README-VERCEL.md  → Instrucciones específicas Vercel
+INICIA_AQUI.txt   → Setup inicial
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 ¡LISTO PARA SUBIR!
+
+Descarga el ZIP → Sube a Vercel → ¡Tu app está en vivo en 5 minutos!
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,166 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                  ✅ ZIPS LISTOS PARA DESCARGAR Y VERCEL ✅                   ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+🎯 ENCONTRARÁS 2 ARCHIVOS ZIP EN LA RAÍZ DEL PROYECTO:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 1️⃣  cotizaciones-vercel.zip (RECOMENDADO)                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│ Contiene:                                                                  │
+│ ✓ Frontend (React + Vite + Tailwind)                                       │
+│ ✓ Backend (Express.js + Supabase)                                          │
+│ ✓ Mobile (React Native - opcional)                                         │
+│ ✓ Documentación completa                                                   │
+│ ✓ Scripts de configuración                                                 │
+│                                                                             │
+│ Tamaño: ~10 MB                                                             │
+│ Uso: Desarrollo completo + producción                                      │
+│                                                                             │
+│ CÓMO DESCARGAR:                                                            │
+│ • Busca "cotizaciones-vercel.zip" en la carpeta raíz del proyecto          │
+│ • Click derecho → Descargar / Download                                     │
+│ • O en terminal: cat cotizaciones-vercel.zip > descarga.zip                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 2️⃣  cotizaciones-frontend-only.zip (ALTERNATIVO)                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│ Contiene:                                                                  │
+│ ✓ Solo Frontend (React + Vite + Tailwind)                                  │
+│ ✓ Configuración Vercel                                                     │
+│ ✓ Documentación mínima                                                     │
+│                                                                             │
+│ Tamaño: ~2 MB                                                              │
+│ Uso: Si ya tienes backend en otra plataforma                               │
+│                                                                             │
+│ CÓMO DESCARGAR:                                                            │
+│ • Busca "cotizaciones-frontend-only.zip" en la carpeta raíz                │
+│ • Click derecho → Descargar / Download                                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 PRÓXIMOS PASOS DESPUÉS DE DESCARGAR:
+
+PASO 1: Lee la guía
+   → Abre: DESCARGA-VERCEL.txt (incluido en ZIP)
+   → O lee: QUICK_DEPLOY.md
+
+PASO 2: Ve a Vercel
+   → https://vercel.com
+   → Crea una cuenta (si no tienes)
+   → Click "Add New Project"
+
+PASO 3: Sube el ZIP
+   → Click "Upload"
+   → Selecciona el ZIP que descargaste
+   → Espera a que se suba (1-2 min)
+
+PASO 4: Configura
+   Framework: Vite
+   Root Directory: frontend (si descargaste completo) o . (si frontend-only)
+   Build Command: npm run build
+   Output Directory: dist
+
+PASO 5: Agrega variables
+   VITE_API_URL=https://tu-backend.com/api
+
+PASO 6: Deploy
+   Click "Deploy"
+
+¡En 5 minutos tu app está en vivo!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❓ ¿QUÉ ZIP DESCARGAR?
+
+┌──────────────────────┬──────────────────┬──────────────────────────────────┐
+│ Escenario            │ ZIP a descargar  │ Notas                            │
+├──────────────────────┼──────────────────┼──────────────────────────────────┤
+│ Quiero todo          │ vercel.zip       │ Frontend + Backend + Docs         │
+│ Incluye documentación│ (Completo)       │ Mejor para comenzar              │
+│                      │                  │                                  │
+│ Ya tengo backend     │ frontend-only    │ Solo la UI                       │
+│ Quiero algo ligero   │                  │ Más pequeño y rápido             │
+│                      │                  │                                  │
+│ Voy a usar GitHub    │ vercel.zip       │ Completo para más control        │
+│ Para CD/CI           │ (Completo)       │ Recomendado                      │
+└──────────────────────┴──────────────────┴──────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 CONTENIDO DEL ZIP COMPLETO
+
+cotizaciones-vercel/
+├── 📁 frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── index.css (con Tailwind)
+│   ├── public/
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   ├── vercel.json
+│   └── index.html
+│
+├── 📁 backend/
+│   ├── server.js
+│   ├── controllers/
+│   ├── routes/
+│   ├── database/
+│   │   ├── db.js (SQLite)
+│   │   ├── supabase.js (Supabase)
+│   │   ├── adapter.js (Adaptador universal)
+│   │   └── migration.sql (Para PostgreSQL)
+│   ├── utils/
+│   ├── package.json
+│   └── .env.example
+│
+├── 📁 mobile/
+│   ├── App.js
+│   ├── screens/
+│   ├── services/
+│   ├── package.json
+│   └── app.json
+│
+├── 📄 QUICK_DEPLOY.md (5 min de lectura)
+├── 📄 DEPLOYMENT.md (Guía completa)
+├── 📄 README-VERCEL.md (Específico Vercel)
+├── 📄 INICIA_AQUI.txt
+└── .gitignore
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⏱️ TIEMPO ESTIMADO
+
+Descargar:           1-2 min
+Subir a Vercel:      1-2 min
+Deploy:              2-3 min
+Total:               5 min ⚡
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 TIPS IMPORTANTES
+
+✓ NO incluye node_modules (se instalan en Vercel automáticamente)
+✓ NO incluye .env con credenciales (seguridad)
+✓ NO incluye archivos temporales o de caché
+✓ Peso optimizado para subidas rápidas
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 ¡LISTO PARA PRODUCCIÓN!
+
+Descarga → Sube → Deploy → ¡A vender! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════

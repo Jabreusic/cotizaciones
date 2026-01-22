@@ -1,0 +1,483 @@
+openapi: 3.0.0
+info:
+  title: CotizApp API
+  description: API para Sistema de Cotizaciones y Facturas
+  version: 1.0.0
+  contact:
+    name: Soporte
+    email: soporte@cotizapp.com
+
+servers:
+  - url: http://localhost:5000/api
+    description: Servidor de desarrollo
+  - url: https://api.cotizapp.com/api
+    description: Servidor de producción
+
+paths:
+  /health:
+    get:
+      summary: Health check del servidor
+      responses:
+        200:
+          description: Servidor funcionando
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  message:
+                    type: string
+
+  /clientes:
+    get:
+      summary: Obtener todos los clientes
+      responses:
+        200:
+          description: Lista de clientes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cliente'
+    
+    post:
+      summary: Crear nuevo cliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - nombre
+              properties:
+                nombre:
+                  type: string
+                celular:
+                  type: string
+                correo:
+                  type: string
+      responses:
+        200:
+          description: Cliente creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+
+  /clientes/{id}:
+    get:
+      summary: Obtener cliente por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Cliente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+
+    put:
+      summary: Actualizar cliente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                celular:
+                  type: string
+                correo:
+                  type: string
+      responses:
+        200:
+          description: Cliente actualizado
+
+    delete:
+      summary: Eliminar cliente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Cliente eliminado
+
+  /vehiculos:
+    get:
+      summary: Obtener todos los vehículos
+      responses:
+        200:
+          description: Lista de vehículos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vehiculo'
+
+    post:
+      summary: Crear nuevo vehículo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - cliente_id
+                - marca
+                - modelo
+              properties:
+                cliente_id:
+                  type: integer
+                marca:
+                  type: string
+                modelo:
+                  type: string
+                anio:
+                  type: integer
+                vin:
+                  type: string
+                placa:
+                  type: string
+      responses:
+        200:
+          description: Vehículo creado
+
+  /vehiculos/cliente/{cliente_id}:
+    get:
+      summary: Obtener vehículos por cliente
+      parameters:
+        - name: cliente_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Lista de vehículos del cliente
+
+  /cotizaciones:
+    get:
+      summary: Obtener todas las cotizaciones
+      responses:
+        200:
+          description: Lista de cotizaciones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cotizacion'
+
+    post:
+      summary: Crear nueva cotización
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - cliente_id
+                - vehiculo_id
+              properties:
+                cliente_id:
+                  type: integer
+                vehiculo_id:
+                  type: integer
+                observaciones:
+                  type: string
+                items:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Item'
+      responses:
+        200:
+          description: Cotización creada
+
+  /cotizaciones/{id}:
+    get:
+      summary: Obtener cotización por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Cotización encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CotizacionDetallada'
+
+  /cotizaciones/{id}/estado:
+    put:
+      summary: Actualizar estado de cotización
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                estado:
+                  type: string
+                  enum: [pendiente, aprobada]
+      responses:
+        200:
+          description: Estado actualizado
+
+  /cotizaciones/{cotizacion_id}/items:
+    post:
+      summary: Agregar item a cotización
+      parameters:
+        - name: cotizacion_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+      responses:
+        200:
+          description: Item agregado
+
+  /cotizaciones/items/{item_id}:
+    put:
+      summary: Actualizar item
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+      responses:
+        200:
+          description: Item actualizado
+
+    delete:
+      summary: Eliminar item
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Item eliminado
+
+  /cotizaciones/{id}/pdf:
+    get:
+      summary: Generar PDF de cotización
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: PDF generado
+          content:
+            application/pdf: {}
+
+  /empresa:
+    get:
+      summary: Obtener datos de empresa
+      responses:
+        200:
+          description: Datos de empresa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empresa'
+
+    put:
+      summary: Actualizar datos de empresa
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                numero:
+                  type: string
+                direccion:
+                  type: string
+                telefono:
+                  type: string
+                email:
+                  type: string
+                logo:
+                  type: string
+                  format: binary
+      responses:
+        200:
+          description: Empresa actualizada
+
+components:
+  schemas:
+    Cliente:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        celular:
+          type: string
+        correo:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    Vehiculo:
+      type: object
+      properties:
+        id:
+          type: integer
+        cliente_id:
+          type: integer
+        marca:
+          type: string
+        modelo:
+          type: string
+        anio:
+          type: integer
+        vin:
+          type: string
+        placa:
+          type: string
+        cliente_nombre:
+          type: string
+
+    Item:
+      type: object
+      properties:
+        id:
+          type: integer
+        descripcion:
+          type: string
+        cantidad:
+          type: integer
+        precio_calculo:
+          type: number
+        precio_item:
+          type: number
+        precio_real:
+          type: number
+        mano_obra:
+          type: number
+        ganancia:
+          type: number
+        subtotal:
+          type: number
+
+    Cotizacion:
+      type: object
+      properties:
+        id:
+          type: integer
+        numero_cotizacion:
+          type: string
+        cliente_id:
+          type: integer
+        vehiculo_id:
+          type: integer
+        estado:
+          type: string
+          enum: [pendiente, aprobada]
+        subtotal:
+          type: number
+        itebis:
+          type: number
+        total:
+          type: number
+        garantia:
+          type: string
+        fecha_creacion:
+          type: string
+          format: date-time
+
+    CotizacionDetallada:
+      allOf:
+        - $ref: '#/components/schemas/Cotizacion'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/Item'
+            cliente_nombre:
+              type: string
+            marca:
+              type: string
+            modelo:
+              type: string
+            placa:
+              type: string
+
+    Empresa:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        numero:
+          type: string
+        direccion:
+          type: string
+        telefono:
+          type: string
+        email:
+          type: string
+        logo:
+          type: string
+          format: byte
+        logo_filename:
+          type: string
